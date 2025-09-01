@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
 import { CircleDollarSign } from "lucide-react";
 
-export default function Alert03() {
+export function Alert03() {
   return (
     <motion.div
       initial={{ opacity: 0, y: -8 }}

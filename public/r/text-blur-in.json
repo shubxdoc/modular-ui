@@ -10,14 +10,8 @@
     {
       "type": "registry:component",
       "content": "\"use client\";\r\nimport { motion, useInView } from \"motion/react\";\r\nimport * as React from \"react\";\r\n\r\nexport const TextBlurIn = ({ children }: { children: React.ReactNode }) => {\r\n  const ref = React.useRef(null);\r\n  const isInView = useInView(ref, { once: true });\r\n  return (\r\n    <motion.h2\r\n      ref={ref}\r\n      initial={{ filter: \"blur(20px)\", opacity: 0 }}\r\n      animate={isInView ? { filter: \"blur(0px)\", opacity: 1 } : {}}\r\n      transition={{ duration: 1.2 }}\r\n      className=\"text-xl text-center sm:text-4xl font-bold tracking-tighter md:text-6xl md:leading-[4rem]\"\r\n    >\r\n      {children}\r\n    </motion.h2>\r\n  );\r\n};\r\n",
-      "path": "/src/components/modular-ui/text/text-blur-in.tsx",
-      "target": "/components/text-blur-in.tsx"
-    },
-    {
-      "type": "registry:component",
-      "content": "\"use client\";\r\n\r\nexport { TextCircle } from \"./text-circle\";\r\nexport { TextLoop } from \"./text-loop\";\r\nexport { TextBlurIn } from \"./text-blur-in\";\r\nexport { AnimatedTextUnderline } from \"./animated-underline-text\";\r\n",
-      "path": "/src/components/modular-ui/text/index.ts",
-      "target": "/components/index.ts"
+      "path": "components/modular-ui/text-blur-in.tsx",
+      "target": "components/modular-ui/text-blur-in.tsx"
     }
   ]
 }

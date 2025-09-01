@@ -31,7 +31,7 @@ const COMMANDS = [
   },
 ];
 
-export default function AIInput_03() {
+export function AIInput_02() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeCommand, setActiveCommand] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);

@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-export default function SimpleCard() {
+export function SimpleCard() {
   return (
     <Card className="max-w-md shadow-none">
       <CardHeader>

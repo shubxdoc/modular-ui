@@ -5,14 +5,13 @@ description: A collection of text components to use and customize.
 
 ### Text - Circle
 
-import {
-    TextCircle,
-    TextLoop,
-    TextBlurIn,
-    AnimatedTextUnderline
-} from "@/components/modular-ui/text";
+import { TextCircle } from "@/components/modular-ui/text-circle";
+import { TextBlurIn } from "@/components/modular-ui/text-blur-in";
+import { TextLoop } from "@/components/modular-ui/text-loop";
+import { AnimatedTextUnderline } from "@/components/modular-ui/animated-underline-text";
 
-<PreviewComponent link="text/text-circle">
+
+<PreviewComponent link="text-circle">
     <TextCircle text="round-round-round"/>
 </PreviewComponent>
 
@@ -20,7 +19,7 @@ import {
 
 ### Text - Loop
 
-<PreviewComponent link="text/text-loop">
+<PreviewComponent link="text-loop">
     <TextLoop>
         <span>ONE</span>
         <span>TWO</span>
@@ -32,7 +31,7 @@ import {
 
 ### Text - Blur In
 
-<PreviewComponent link="text/text-blur-in" isRefresh>
+<PreviewComponent link="text-blur-in" isRefresh>
     <TextBlurIn>
         Blur Text Fade In
     </TextBlurIn>
@@ -42,7 +41,7 @@ import {
 
 ### Text - Animated Underline
 
-<PreviewComponent link="text/animated-underline-text" isRefresh>
+<PreviewComponent link="animated-underline-text" isRefresh>
     <AnimatedTextUnderline text="Underline"/>
 </PreviewComponent>
 

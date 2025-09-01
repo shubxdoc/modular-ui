@@ -16,7 +16,7 @@ interface FaqProps {
   items?: FaqItem[];
 }
 
-const FAQ = ({
+export const FAQ = ({
   heading = "Frequently asked questions",
   items = [
     {
@@ -85,5 +85,3 @@ const FAQ = ({
     </section>
   );
 };
-
-export default FAQ;

@@ -14,7 +14,7 @@ interface PreviewCardProps {
   href?: string;
 }
 
-export default function PreviewCard({
+export function PreviewCard({
   title = "New UI Design Fundamentals",
   subtitle = "Explore the fundamentals of contemporary UI design",
   image = "https://i.pinimg.com/1200x/6a/69/b9/6a69b93523c28d8cc4d8d0bafd37e389.jpg",

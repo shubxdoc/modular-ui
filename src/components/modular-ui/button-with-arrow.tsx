@@ -6,7 +6,7 @@ interface Btn01Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children?: React.ReactNode;
 }
 
-export default function ButtonWithArrow({
+export function ButtonWithArrow({
   className,
   children = "Continue",
   ...props

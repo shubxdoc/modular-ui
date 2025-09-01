@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { motion, Variants } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -11,7 +13,7 @@ interface AnimatedTextProps extends React.HTMLAttributes<HTMLDivElement> {
   underlineDuration?: number;
 }
 
-const AnimatedTextUnderline = React.forwardRef<
+export const AnimatedTextUnderline = React.forwardRef<
   HTMLDivElement,
   AnimatedTextProps
 >(
@@ -88,5 +90,3 @@ const AnimatedTextUnderline = React.forwardRef<
 );
 
 AnimatedTextUnderline.displayName = "AnimatedTextUnderline";
-
-export { AnimatedTextUnderline };

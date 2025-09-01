@@ -8,11 +8,7 @@ export const component: Registry = [
     registryDependencies: ["textarea"],
     files: [
       {
-        path: "src/components/modular-ui/ai-input/ai-input-1.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/ai-input/index.ts",
+        path: "src/components/modular-ui/ai-input-1.tsx",
         type: "registry:component",
       },
       {
@@ -28,11 +24,7 @@ export const component: Registry = [
     registryDependencies: ["textarea"],
     files: [
       {
-        path: "src/components/modular-ui/ai-input/ai-input-2.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/ai-input/index.ts",
+        path: "src/components/modular-ui/ai-input-2.tsx",
         type: "registry:component",
       },
       {
@@ -48,11 +40,7 @@ export const component: Registry = [
     registryDependencies: ["textarea"],
     files: [
       {
-        path: "src/components/modular-ui/ai-input/ai-input-3.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/ai-input/index.ts",
+        path: "src/components/modular-ui/ai-input-3.tsx",
         type: "registry:component",
       },
       {
@@ -69,11 +57,7 @@ export const component: Registry = [
     registryDependencies: [],
     files: [
       {
-        path: "src/components/modular-ui/alert/alert-1.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/alert/index.ts",
+        path: "src/components/modular-ui/alert-1.tsx",
         type: "registry:component",
       },
     ],
@@ -85,11 +69,7 @@ export const component: Registry = [
     registryDependencies: [],
     files: [
       {
-        path: "src/components/modular-ui/alert/alert-2.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/alert/index.ts",
+        path: "src/components/modular-ui/alert-2.tsx",
         type: "registry:component",
       },
     ],
@@ -101,11 +81,7 @@ export const component: Registry = [
     registryDependencies: [],
     files: [
       {
-        path: "src/components/modular-ui/alert/alert-3.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/alert/index.ts",
+        path: "src/components/modular-ui/alert-3.tsx",
         type: "registry:component",
       },
     ],
@@ -118,11 +94,7 @@ export const component: Registry = [
     registryDependencies: ["button"],
     files: [
       {
-        path: "src/components/modular-ui/buttons/button-with-arrow.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/buttons/index.ts",
+        path: "src/components/modular-ui/button-with-arrow.tsx",
         type: "registry:component",
       },
     ],
@@ -134,11 +106,7 @@ export const component: Registry = [
     registryDependencies: ["button"],
     files: [
       {
-        path: "src/components/modular-ui/buttons/gradient-button.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/buttons/index.ts",
+        path: "src/components/modular-ui/gradient-button.tsx",
         type: "registry:component",
       },
     ],
@@ -150,11 +118,7 @@ export const component: Registry = [
     registryDependencies: ["button"],
     files: [
       {
-        path: "src/components/modular-ui/buttons/shimmer-button.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/buttons/index.ts",
+        path: "src/components/modular-ui/shimmer-button.tsx",
         type: "registry:component",
       },
     ],
@@ -166,11 +130,7 @@ export const component: Registry = [
     registryDependencies: ["button"],
     files: [
       {
-        path: "src/components/modular-ui/buttons/interactive-hover-button.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/buttons/index.ts",
+        path: "src/components/modular-ui/interactive-hover-button.tsx",
         type: "registry:component",
       },
     ],
@@ -187,11 +147,7 @@ export const component: Registry = [
     registryDependencies: ["avatar", "button", "card"],
     files: [
       {
-        path: "src/components/modular-ui/card/simple-card.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/card/index.ts",
+        path: "src/components/modular-ui/simple-card.tsx",
         type: "registry:component",
       },
     ],
@@ -203,11 +159,7 @@ export const component: Registry = [
     registryDependencies: [],
     files: [
       {
-        path: "src/components/modular-ui/card/preview-card.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/card/index.ts",
+        path: "src/components/modular-ui/preview-card.tsx",
         type: "registry:component",
       },
     ],
@@ -220,11 +172,7 @@ export const component: Registry = [
     registryDependencies: [],
     files: [
       {
-        path: "src/components/modular-ui/text/text-circle.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/text/index.ts",
+        path: "src/components/modular-ui/text-circle.tsx",
         type: "registry:component",
       },
     ],
@@ -236,11 +184,7 @@ export const component: Registry = [
     registryDependencies: [],
     files: [
       {
-        path: "src/components/modular-ui/text/animated-underline-text.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/text/index.ts",
+        path: "src/components/modular-ui/animated-underline-text.tsx",
         type: "registry:component",
       },
     ],
@@ -252,11 +196,7 @@ export const component: Registry = [
     registryDependencies: [],
     files: [
       {
-        path: "src/components/modular-ui/text/text-blur-in.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/text/index.ts",
+        path: "src/components/modular-ui/text-blur-in.tsx",
         type: "registry:component",
       },
     ],
@@ -268,23 +208,7 @@ export const component: Registry = [
     registryDependencies: [],
     files: [
       {
-        path: "src/components/modular-ui/text/text-loop.tsx",
-        type: "registry:component",
-      },
-      {
-        path: "src/components/modular-ui/text/index.ts",
-        type: "registry:component",
-      },
-    ],
-  },
-  {
-    name: "text-loop",
-    type: "registry:component",
-    dependencies: ["motion/react", "@/lib/utils", "react"],
-    registryDependencies: [],
-    files: [
-      {
-        path: "src/components/modular-ui/text/text-loop.tsx",
+        path: "src/components/modular-ui/text-loop.tsx",
         type: "registry:component",
       },
     ],
@@ -296,7 +220,7 @@ export const component: Registry = [
     registryDependencies: [],
     files: [
       {
-        path: "src/components/modular-ui/theme-toggler/index.tsx",
+        path: "src/components/modular-ui/theme-toggler.tsx",
         type: "registry:component",
       },
     ],
@@ -308,7 +232,7 @@ export const component: Registry = [
     registryDependencies: ["accordion"],
     files: [
       {
-        path: "src/components/modular-ui/faq/index.tsx",
+        path: "src/components/modular-ui/faq.tsx",
         type: "registry:component",
       },
     ],

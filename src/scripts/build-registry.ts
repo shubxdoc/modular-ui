@@ -14,49 +14,56 @@ async function writeFileRecursive(filePath: string, data: string) {
 
   try {
     await fs.mkdir(dir, { recursive: true });
+
     await fs.writeFile(filePath, data, "utf-8");
-    console.log(`file written to ${filePath}`);
+    console.log(`✅ file written to ${filePath}`);
   } catch (error) {
-    console.error(`Error writing file ${filePath}`);
+    console.error(`❌ Error writing file ${filePath}`);
     console.error(error);
   }
 }
 
+// Normalize file paths: remove leading slash + strip src/
+function normalizeForRegistry(p: string) {
+  return p.replace(/^src\//, "").replace(/^\/+/, "");
+}
+
 const getComponentFiles = async (files: File[], registryType: string) => {
   const fileArrayPromises = (files ?? []).map(async (file) => {
-    if (typeof file == "string") {
-      const normalizedPath = file.startsWith("/") ? file : `/${file}`;
-      const filePath = path.join(REGISTRY_BASE_PATH, normalizedPath);
+    if (typeof file === "string") {
+      const normalizedPath = file.startsWith("/") ? file.slice(1) : file;
+      const filePath = path.join(REGISTRY_BASE_PATH, normalizedPath); // keep src/ for fs
       const fileContent = await fs.readFile(filePath, "utf-8");
-
-      const fileName = normalizedPath.split("/").pop() || "";
+      const fileName = path.basename(normalizedPath);
 
       return {
         type: registryType,
         content: fileContent,
-        path: normalizedPath,
-        target: `/components/modular-ui/${fileName}`,
+        path: normalizeForRegistry(normalizedPath), // strip src/ for JSON
+        target: `components/modular-ui/${fileName}`,
       };
     }
 
     const normalizedPath = file.path.startsWith("/")
-      ? file.path
-      : `/${file.path}`;
+      ? file.path.slice(1)
+      : file.path;
 
-    const filePath = path.join(REGISTRY_BASE_PATH, normalizedPath);
+    const filePath = path.join(REGISTRY_BASE_PATH, normalizedPath); // keep src/ for fs
     const fileContent = await fs.readFile(filePath, "utf-8");
-    const fileName = normalizedPath.split("/").pop() || "";
+    const fileName = path.basename(normalizedPath);
 
-    const getTargetPath = (type: string) => {
+    const getTargetPath = (type: string, normalizedPath: string) => {
+      const relative = normalizeForRegistry(normalizedPath);
       switch (type) {
         case "registry:hook":
-          return `/hooks/${fileName}`;
+          return `hooks/${path.basename(relative)}`;
         case "registry:lib":
-          return `/lib/${fileName}`;
+          return `lib/${path.basename(relative)}`;
         case "registry:block":
-          return `/blocks/${fileName}`;
+          return `blocks/${path.basename(relative)}`;
         default:
-          return `/components/${fileName}`;
+          // Preserve full subpath under components/
+          return `components/${relative.replace(/^components\//, "")}`;
       }
     };
 
@@ -66,16 +73,17 @@ const getComponentFiles = async (files: File[], registryType: string) => {
     return {
       type: fileType,
       content: fileContent,
-      path: normalizedPath,
+      path: normalizeForRegistry(normalizedPath),
       target:
         typeof file === "string"
-          ? getTargetPath(registryType)
-          : file.target || getTargetPath(fileType),
+          ? getTargetPath(registryType, normalizedPath)
+          : normalizeForRegistry(
+              file.target || getTargetPath(fileType, normalizedPath)
+            ),
     };
   });
 
-  const fileArray = await Promise.all(fileArrayPromises);
-  return fileArray;
+  return Promise.all(fileArrayPromises);
 };
 
 const main = async () => {
@@ -98,14 +106,9 @@ const main = async () => {
 
     const jsonPath = `${PUBLIC_FOLDER_BASE_PATH}/${component.name}.json`;
     await writeFileRecursive(jsonPath, json);
-    console.log(json);
   }
 };
 
 main()
-  .then(() => {
-    console.log("done");
-  })
-  .catch((err) => {
-    console.error(err);
-  });
+  .then(() => console.log("🎉 done"))
+  .catch((err) => console.error(err));

@@ -10,14 +10,8 @@
     {
       "type": "registry:component",
       "content": "\"use client\";\r\n\r\nimport { motion } from \"motion/react\";\r\nimport { cn } from \"@/lib/utils\";\r\n\r\ninterface TextCircleProps {\r\n  text: string;\r\n  duration?: number;\r\n  className?: string;\r\n}\r\n\r\nexport const TextCircle = ({\r\n  text,\r\n  duration = 20,\r\n  className,\r\n}: TextCircleProps) => {\r\n  const letters = Array.from(text);\r\n\r\n  return (\r\n    <motion.div\r\n      initial={{ rotate: 0 }}\r\n      animate={{ rotate: 360 }}\r\n      transition={{\r\n        repeat: Infinity,\r\n        repeatType: \"loop\",\r\n        duration,\r\n        ease: \"linear\",\r\n      }}\r\n      className={cn(\r\n        \"relative rounded-full w-[200px] h-[200px] text-zinc-900 dark:text-zinc-50 font-semibold text-center text-2xl\",\r\n        className\r\n      )}\r\n    >\r\n      {letters.map((letter, i) => {\r\n        const angle = (360 / letters.length) * i;\r\n\r\n        const factor = Number((Math.PI / letters.length).toFixed(0));\r\n        const x = factor * i;\r\n        const y = factor * i;\r\n        const transform = `rotateZ(${angle}deg) translate3d(${x}px, ${y}px, 0)`;\r\n\r\n        return (\r\n          <span key={i} className=\"absolute inset-0\" style={{ transform }}>\r\n            {letter}\r\n          </span>\r\n        );\r\n      })}\r\n    </motion.div>\r\n  );\r\n};\r\n",
-      "path": "/src/components/modular-ui/text/text-circle.tsx",
-      "target": "/components/text-circle.tsx"
-    },
-    {
-      "type": "registry:component",
-      "content": "\"use client\";\r\n\r\nexport { TextCircle } from \"./text-circle\";\r\nexport { TextLoop } from \"./text-loop\";\r\nexport { TextBlurIn } from \"./text-blur-in\";\r\nexport { AnimatedTextUnderline } from \"./animated-underline-text\";\r\n",
-      "path": "/src/components/modular-ui/text/index.ts",
-      "target": "/components/index.ts"
+      "path": "components/modular-ui/text-circle.tsx",
+      "target": "components/modular-ui/text-circle.tsx"
     }
   ]
 }

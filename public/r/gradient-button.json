@@ -10,15 +10,9 @@
   "files": [
     {
       "type": "registry:component",
-      "content": "import { Button } from \"@/components/ui/button\";\r\nimport { cn } from \"@/lib/utils\";\r\nimport { ArrowUpRight } from \"lucide-react\";\r\n\r\ninterface Btn15Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {\r\n  label?: string;\r\n}\r\n\r\nexport default function GradientButton({\r\n  className,\r\n  label = \"Explore Components\",\r\n  ...props\r\n}: Btn15Props) {\r\n  return (\r\n    <Button\r\n      className={cn(\r\n        \"relative h-10 px-4 overflow-hidden\",\r\n        \"transition-all duration-200\",\r\n        \"group\",\r\n        className\r\n      )}\r\n      {...props}\r\n    >\r\n      {/* Gradient background effect */}\r\n      <div\r\n        className={cn(\r\n          \"absolute inset-0\",\r\n          \"bg-linear-to-r from-indigo-300 via-purple-300 to-pink-300 opacity-80 dark:opacity-45\",\r\n          \"group-hover:opacity-100 dark:group-hover:opacity-100\",\r\n          \"blur-[2.5px] transition-opacity duration-500\"\r\n        )}\r\n      />\r\n\r\n      {/* Content */}\r\n      <div className=\"relative flex items-center justify-center gap-2\">\r\n        <span>{label}</span>\r\n        <ArrowUpRight className=\"w-3.5 h-3.5\" />\r\n      </div>\r\n    </Button>\r\n  );\r\n}\r\n",
-      "path": "/src/components/modular-ui/buttons/gradient-button.tsx",
-      "target": "/components/gradient-button.tsx"
-    },
-    {
-      "type": "registry:component",
-      "content": "export { default as ButtonWithArrow } from \"./button-with-arrow\";\r\nexport { ShimmerButton } from \"./shimmer-button\";\r\nexport { InteractiveHoverButton } from \"./interactive-hover-button\";\r\nexport { default as GradientButton } from \"./gradient-button\";\r\n",
-      "path": "/src/components/modular-ui/buttons/index.ts",
-      "target": "/components/index.ts"
+      "content": "import { Button } from \"@/components/ui/button\";\r\nimport { cn } from \"@/lib/utils\";\r\nimport { ArrowUpRight } from \"lucide-react\";\r\n\r\ninterface Btn15Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {\r\n  label?: string;\r\n}\r\n\r\nexport function GradientButton({\r\n  className,\r\n  label = \"Explore Components\",\r\n  ...props\r\n}: Btn15Props) {\r\n  return (\r\n    <Button\r\n      className={cn(\r\n        \"relative h-10 px-4 overflow-hidden\",\r\n        \"transition-all duration-200\",\r\n        \"group\",\r\n        className\r\n      )}\r\n      {...props}\r\n    >\r\n      {/* Gradient background effect */}\r\n      <div\r\n        className={cn(\r\n          \"absolute inset-0\",\r\n          \"bg-linear-to-r from-indigo-300 via-purple-300 to-pink-300 opacity-80 dark:opacity-45\",\r\n          \"group-hover:opacity-100 dark:group-hover:opacity-100\",\r\n          \"blur-[2.5px] transition-opacity duration-500\"\r\n        )}\r\n      />\r\n\r\n      {/* Content */}\r\n      <div className=\"relative flex items-center justify-center gap-2\">\r\n        <span>{label}</span>\r\n        <ArrowUpRight className=\"w-3.5 h-3.5\" />\r\n      </div>\r\n    </Button>\r\n  );\r\n}\r\n",
+      "path": "components/modular-ui/gradient-button.tsx",
+      "target": "components/modular-ui/gradient-button.tsx"
     }
   ]
 }

@@ -1,6 +1,6 @@
 import { CheckCircle2 } from "lucide-react";
 
-export default function Alert02() {
+export function Alert02() {
   return (
     <div className="w-full max-w-sm mx-auto">
       <div className="relative overflow-hidden rounded-lg border border-emerald-300 bg-emerald-100 dark:bg-emerald-950/20 dark:border-emerald-800/30 p-4 shadow-xs">

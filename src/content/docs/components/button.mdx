@@ -6,14 +6,12 @@ description: Different design of buttons and use case.
 
 ###  Simple Button
 
-import {
-    ButtonWithArrow,
-    ShimmerButton,
-    InteractiveHoverButton,
-    GradientButton
-} from "@/components/modular-ui/buttons";
+import { ShimmerButton } from "@/components/modular-ui/shimmer-button";
+import { GradientButton } from "@/components/modular-ui/gradient-button";
+import { ButtonWithArrow } from "@/components/modular-ui/button-with-arrow";
+import { InteractiveHoverButton } from "@/components/modular-ui/interactive-hover-button";
 
-<PreviewComponent link="buttons/button-with-arrow">
+<PreviewComponent link="button-with-arrow">
     <ButtonWithArrow />
 </PreviewComponent>
 
@@ -21,7 +19,7 @@ import {
 
 ###  Gradient Button
 
-<PreviewComponent link="buttons/gradient-button">
+<PreviewComponent link="gradient-button">
     <GradientButton />
 </PreviewComponent>
 
@@ -29,7 +27,7 @@ import {
 
 ###  Shimmer Button
 
-<PreviewComponent link="buttons/shimmer-button" comment={["Motion"]}>
+<PreviewComponent link="shimmer-button" comment={["Motion"]}>
     <ShimmerButton>
         Button
     </ShimmerButton>
@@ -40,6 +38,6 @@ import {
 ###  Interactive Hover Button
 
 
-<PreviewComponent link="buttons/interactive-hover-button" comment={["Motion"]}>
+<PreviewComponent link="interactive-hover-button" comment={["Motion"]}>
     <InteractiveHoverButton />
 </PreviewComponent>

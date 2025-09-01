@@ -45,7 +45,7 @@ const FileDisplay = ({
   </div>
 );
 
-export default function AIInput_04() {
+export function AIInput_03() {
   const menuRef = useRef<HTMLDivElement>(null);
 
   const [state, setState] = useState({

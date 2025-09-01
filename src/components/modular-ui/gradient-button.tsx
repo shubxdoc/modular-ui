@@ -6,7 +6,7 @@ interface Btn15Props extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   label?: string;
 }
 
-export default function GradientButton({
+export function GradientButton({
   className,
   label = "Explore Components",
   ...props

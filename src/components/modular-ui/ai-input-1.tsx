@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { CornerRightUp, Mic } from "lucide-react";
 import { useState } from "react";
 
-export default function AIInput_01() {
+export function AIInput_01() {
   const { textareaRef, adjustHeight } = useAutoResizeTextarea({
     minHeight: 52,
     maxHeight: 200,
