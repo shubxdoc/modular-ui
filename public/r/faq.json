@@ -1,0 +1,19 @@
+{
+  "name": "faq",
+  "type": "registry:component",
+  "dependencies": [
+    "react",
+    "@/components/ui/accordion"
+  ],
+  "registryDependencies": [
+    "accordion"
+  ],
+  "files": [
+    {
+      "type": "registry:component",
+      "content": "import {\r\n  Accordion,\r\n  AccordionContent,\r\n  AccordionItem,\r\n  AccordionTrigger,\r\n} from \"@/components/ui/accordion\";\r\n\r\ninterface FaqItem {\r\n  id: string;\r\n  question: string;\r\n  answer: string;\r\n}\r\n\r\ninterface FaqProps {\r\n  heading?: string;\r\n  items?: FaqItem[];\r\n}\r\n\r\nconst FAQ = ({\r\n  heading = \"Frequently asked questions\",\r\n  items = [\r\n    {\r\n      id: \"faq-1\",\r\n      question: \"What is a FAQ?\",\r\n      answer:\r\n        \"A FAQ is a list of frequently asked questions and answers on a particular topic.\",\r\n    },\r\n    {\r\n      id: \"faq-2\",\r\n      question: \"What is the purpose of a FAQ?\",\r\n      answer:\r\n        \"The purpose of a FAQ is to provide answers to common questions and help users find the information they need quickly and easily.\",\r\n    },\r\n    {\r\n      id: \"faq-3\",\r\n      question: \"How do I create a FAQ?\",\r\n      answer:\r\n        \"To create a FAQ, you need to compile a list of common questions and answers on a particular topic and organize them in a clear and easy-to-navigate format.\",\r\n    },\r\n    {\r\n      id: \"faq-4\",\r\n      question: \"What are the benefits of a FAQ?\",\r\n      answer:\r\n        \"The benefits of a FAQ include providing quick and easy access to information, reducing the number of support requests, and improving the overall user experience.\",\r\n    },\r\n    {\r\n      id: \"faq-5\",\r\n      question: \"How should I organize my FAQ?\",\r\n      answer:\r\n        \"You should organize your FAQ in a logical manner, grouping related questions together and ordering them from most basic to more advanced topics.\",\r\n    },\r\n    {\r\n      id: \"faq-6\",\r\n      question: \"How long should FAQ answers be?\",\r\n      answer:\r\n        \"FAQ answers should be concise and to the point, typically a few sentences or a short paragraph is sufficient for most questions.\",\r\n    },\r\n    {\r\n      id: \"faq-7\",\r\n      question: \"Should I include links in my FAQ?\",\r\n      answer:\r\n        \"Yes, including links to more detailed information or related resources can be very helpful for users who want to learn more about a particular topic.\",\r\n    },\r\n  ],\r\n}: FaqProps) => {\r\n  return (\r\n    <section className=\"py-32 w-full\">\r\n      <div className=\"container max-w-3xl w-full\">\r\n        <h1 className=\"mb-4 text-3xl font-semibold md:mb-11 md:text-4xl\">\r\n          {heading}\r\n        </h1>\r\n        <Accordion type=\"single\" collapsible>\r\n          {items.map((item, index) => (\r\n            <AccordionItem key={index} value={`item-${index}`}>\r\n              <AccordionTrigger className=\"font-semibold hover:no-underline\">\r\n                {item.question}\r\n              </AccordionTrigger>\r\n              <AccordionContent className=\"text-muted-foreground\">\r\n                {item.answer}\r\n              </AccordionContent>\r\n            </AccordionItem>\r\n          ))}\r\n        </Accordion>\r\n      </div>\r\n    </section>\r\n  );\r\n};\r\n\r\nexport default FAQ;\r\n",
+      "path": "/src/components/modular-ui/faq/index.tsx",
+      "target": "/components/index.tsx"
+    }
+  ]
+}

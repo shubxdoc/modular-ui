@@ -1,0 +1,24 @@
+{
+  "name": "shimmer-button",
+  "type": "registry:component",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "type": "registry:component",
+      "content": "import { cn } from \"@/lib/utils\";\r\nimport { Button } from \"@/components/ui/button\";\r\n\r\nexport const ShimmerButton = ({ ...props }) => {\r\n  return (\r\n    <div className=\"relative group rounded-xl inline-block p-[1.3px] overflow-hidden\">\r\n      <span className=\"absolute inset-[-1000%] animate-[spin_3s_linear_infinite] dark:bg-[conic-gradient(from_90deg_at_50%_50%,#FAFAFA_0%,#52525B_50%,#E4E4E7_100%)] bg-[conic-gradient(from_90deg_at_50%_50%,#52525B_0%,#D4D4D8_50%,#52525B_100%)] group-hover:animate-none\" />\r\n      <Button\r\n        {...props}\r\n        className={cn(\r\n          \"backdrop-blur-2xl rounded-xl dark:text-zinc-400 dark:bg-zinc-950 bg-white text-zinc-800 font-medium text-lg group-hover:scale-100\",\r\n          props.className\r\n        )}\r\n      />\r\n    </div>\r\n  );\r\n};\r\n",
+      "path": "/src/components/modular-ui/buttons/shimmer-button.tsx",
+      "target": "/components/shimmer-button.tsx"
+    },
+    {
+      "type": "registry:component",
+      "content": "export { default as ButtonWithArrow } from \"./button-with-arrow\";\r\nexport { ShimmerButton } from \"./shimmer-button\";\r\nexport { InteractiveHoverButton } from \"./interactive-hover-button\";\r\nexport { default as GradientButton } from \"./gradient-button\";\r\n",
+      "path": "/src/components/modular-ui/buttons/index.ts",
+      "target": "/components/index.ts"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+// @ts-nocheck -- skip type checking
+import * as meta_0 from "../src/content/docs/meta.json?collection=meta&hash=1756665405121"
+import * as docs_13 from "../src/content/docs/components/text.mdx?collection=docs&hash=1756665405121"
+import * as docs_12 from "../src/content/docs/components/logo-cloud.mdx?collection=docs&hash=1756665405121"
+import * as docs_11 from "../src/content/docs/components/faq.mdx?collection=docs&hash=1756665405121"
+import * as docs_10 from "../src/content/docs/components/card.mdx?collection=docs&hash=1756665405121"
+import * as docs_9 from "../src/content/docs/components/button.mdx?collection=docs&hash=1756665405121"
+import * as docs_8 from "../src/content/docs/components/bento-grid.mdx?collection=docs&hash=1756665405121"
+import * as docs_7 from "../src/content/docs/components/background-plus.mdx?collection=docs&hash=1756665405121"
+import * as docs_6 from "../src/content/docs/components/background-gradient.mdx?collection=docs&hash=1756665405121"
+import * as docs_5 from "../src/content/docs/components/alert.mdx?collection=docs&hash=1756665405121"
+import * as docs_4 from "../src/content/docs/components/ai-input.mdx?collection=docs&hash=1756665405121"
+import * as docs_3 from "../src/content/docs/blocks/signin.mdx?collection=docs&hash=1756665405121"
+import * as docs_2 from "../src/content/docs/installation.mdx?collection=docs&hash=1756665405121"
+import * as docs_1 from "../src/content/docs/index.mdx?collection=docs&hash=1756665405121"
+import * as docs_0 from "../src/content/docs/dark-mode.mdx?collection=docs&hash=1756665405121"
+import { _runtime } from "fumadocs-mdx"
+import * as _source from "../source.config"
+export const docs = _runtime.doc<typeof _source.docs>([{ info: {"path":"dark-mode.mdx","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/dark-mode.mdx"}, data: docs_0 }, { info: {"path":"index.mdx","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/index.mdx"}, data: docs_1 }, { info: {"path":"installation.mdx","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/installation.mdx"}, data: docs_2 }, { info: {"path":"blocks\\signin.mdx","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/blocks/signin.mdx"}, data: docs_3 }, { info: {"path":"components\\ai-input.mdx","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/components/ai-input.mdx"}, data: docs_4 }, { info: {"path":"components\\alert.mdx","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/components/alert.mdx"}, data: docs_5 }, { info: {"path":"components\\background-gradient.mdx","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/components/background-gradient.mdx"}, data: docs_6 }, { info: {"path":"components\\background-plus.mdx","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/components/background-plus.mdx"}, data: docs_7 }, { info: {"path":"components\\bento-grid.mdx","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/components/bento-grid.mdx"}, data: docs_8 }, { info: {"path":"components\\button.mdx","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/components/button.mdx"}, data: docs_9 }, { info: {"path":"components\\card.mdx","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/components/card.mdx"}, data: docs_10 }, { info: {"path":"components\\faq.mdx","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/components/faq.mdx"}, data: docs_11 }, { info: {"path":"components\\logo-cloud.mdx","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/components/logo-cloud.mdx"}, data: docs_12 }, { info: {"path":"components\\text.mdx","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/components/text.mdx"}, data: docs_13 }]);
+export const meta = _runtime.meta<typeof _source.meta>([{ info: {"path":"meta.json","absolutePath":"D:/WEB D/Full-Stack/ui-lib/src/content/docs/meta.json"}, data: meta_0 }]);

@@ -1,0 +1,16 @@
+{
+  "title": "Components",
+  "description": "Components",
+  "icon": "Component",
+  "root": true,
+  "pages": [
+    "---Getting Started---",
+    "index",
+    "installation",
+    "dark-mode",
+    "---Blocks---",
+    "...blocks",
+    "---Components---",
+    "...components"
+  ]
+}

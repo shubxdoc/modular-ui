@@ -1,0 +1,17 @@
+{
+  "name": "background-gradient",
+  "type": "registry:component",
+  "dependencies": [
+    "react",
+    "@/lib/utils"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "type": "registry:component",
+      "content": "import { cn } from \"@/lib/utils\";\r\nimport type { HTMLAttributes } from \"react\";\r\n\r\ninterface BackgroundGradientProps extends HTMLAttributes<HTMLDivElement> {\r\n  gradientFrom?: string;\r\n  gradientTo?: string;\r\n  gradientSize?: string;\r\n  gradientPosition?: string;\r\n  gradientStop?: string;\r\n}\r\n\r\nexport const BackgroundGradient = ({\r\n  className,\r\n  gradientFrom = \"#242442\",\r\n  gradientTo = \"#000\",\r\n  gradientSize = \"125% 125%\",\r\n  gradientPosition = \"50% 10%\",\r\n  gradientStop = \"40%\",\r\n}: BackgroundGradientProps) => {\r\n  return (\r\n    <div\r\n      className={cn(\"absolute inset-0 w-full h-full -z-10 bg-white\", className)}\r\n      style={{\r\n        background: `radial-gradient(${gradientSize} at ${gradientPosition}, ${gradientFrom} ${gradientStop}, ${gradientTo} 100%)`,\r\n      }}\r\n    />\r\n  );\r\n};\r\n",
+      "path": "/src/components/modular-ui/background-gradient.tsx",
+      "target": "/components/background-gradient.tsx"
+    }
+  ]
+}

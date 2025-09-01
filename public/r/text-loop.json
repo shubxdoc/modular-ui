@@ -1,0 +1,18 @@
+{
+  "name": "text-loop",
+  "type": "registry:component",
+  "dependencies": [
+    "motion/react",
+    "@/lib/utils",
+    "react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "type": "registry:component",
+      "content": "\"use client\";\r\nimport { cn } from \"@/lib/utils\";\r\nimport {\r\n  motion,\r\n  AnimatePresence,\r\n  Transition,\r\n  Variants,\r\n  AnimatePresenceProps,\r\n} from \"motion/react\";\r\nimport { useState, useEffect, Children } from \"react\";\r\n\r\nexport type TextLoopProps = {\r\n  children: React.ReactNode[];\r\n  className?: string;\r\n  interval?: number;\r\n  transition?: Transition;\r\n  variants?: Variants;\r\n  onIndexChange?: (index: number) => void;\r\n  trigger?: boolean;\r\n  mode?: AnimatePresenceProps[\"mode\"];\r\n};\r\n\r\nexport function TextLoop({\r\n  children,\r\n  className,\r\n  interval = 2,\r\n  transition = { duration: 0.3 },\r\n  variants,\r\n  onIndexChange,\r\n  trigger = true,\r\n  mode = \"popLayout\",\r\n}: TextLoopProps) {\r\n  const [currentIndex, setCurrentIndex] = useState(0);\r\n  const items = Children.toArray(children);\r\n\r\n  useEffect(() => {\r\n    if (!trigger) return;\r\n\r\n    const intervalMs = interval * 1000;\r\n    const timer = setInterval(() => {\r\n      setCurrentIndex((current) => {\r\n        const next = (current + 1) % items.length;\r\n        onIndexChange?.(next);\r\n        return next;\r\n      });\r\n    }, intervalMs);\r\n    return () => clearInterval(timer);\r\n  }, [items.length, interval, onIndexChange, trigger]);\r\n\r\n  const motionVariants: Variants = {\r\n    initial: { y: 20, opacity: 0 },\r\n    animate: { y: 0, opacity: 1 },\r\n    exit: { y: -20, opacity: 0 },\r\n  };\r\n\r\n  return (\r\n    <div className={cn(\"relative inline-block whitespace-nowrap\", className)}>\r\n      <AnimatePresence mode={mode} initial={false}>\r\n        <motion.div\r\n          key={currentIndex}\r\n          initial=\"initial\"\r\n          animate=\"animate\"\r\n          exit=\"exit\"\r\n          transition={transition}\r\n          variants={variants || motionVariants}\r\n        >\r\n          {items[currentIndex]}\r\n        </motion.div>\r\n      </AnimatePresence>\r\n    </div>\r\n  );\r\n}\r\n",
+      "path": "/src/components/modular-ui/text/text-loop.tsx",
+      "target": "/components/text-loop.tsx"
+    }
+  ]
+}

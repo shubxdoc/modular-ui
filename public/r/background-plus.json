@@ -1,0 +1,16 @@
+{
+  "name": "background-plus",
+  "type": "registry:component",
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "type": "registry:component",
+      "content": "interface PlusPatternBackgroundProps {\r\n  plusSize?: number;\r\n  plusColor?: string;\r\n  backgroundColor?: string;\r\n  className?: string;\r\n  style?: React.CSSProperties;\r\n  fade?: boolean;\r\n  [key: string]: any;\r\n}\r\n\r\nexport const BackgroundPlus: React.FC<PlusPatternBackgroundProps> = ({\r\n  plusColor = \"#fb3a5d\",\r\n  backgroundColor = \"transparent\",\r\n  plusSize = 60,\r\n  className,\r\n  fade = true,\r\n  style,\r\n  ...props\r\n}) => {\r\n  const encodedPlusColor = encodeURIComponent(plusColor);\r\n\r\n  const maskStyle: React.CSSProperties = fade\r\n    ? {\r\n        maskImage: \"radial-gradient(circle, white 10%, transparent 90%)\",\r\n        WebkitMaskImage: \"radial-gradient(circle, white 10%, transparent 90%)\",\r\n      }\r\n    : {};\r\n\r\n  //  SVG taken from https://heropatterns.com/\r\n  const backgroundStyle: React.CSSProperties = {\r\n    backgroundColor,\r\n    backgroundImage: `url(\"data:image/svg+xml,%3Csvg width='${plusSize}' height='${plusSize}' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='${encodedPlusColor}' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")`,\r\n    ...maskStyle,\r\n    ...style,\r\n  };\r\n\r\n  return (\r\n    <div\r\n      className={`absolute inset-0 h-full w-full ${className}`}\r\n      style={backgroundStyle}\r\n      {...props}\r\n    />\r\n  );\r\n};\r\n",
+      "path": "/src/components/modular-ui/background-plus.tsx",
+      "target": "/components/background-plus.tsx"
+    }
+  ]
+}

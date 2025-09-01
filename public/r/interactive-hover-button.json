@@ -1,0 +1,24 @@
+{
+  "name": "interactive-hover-button",
+  "type": "registry:component",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "type": "registry:component",
+      "content": "import React from \"react\";\r\nimport { ArrowRight } from \"lucide-react\";\r\nimport { cn } from \"@/lib/utils\";\r\n\r\ninterface InteractiveHoverButtonProps\r\n  extends React.ButtonHTMLAttributes<HTMLButtonElement> {\r\n  text?: string;\r\n}\r\n\r\nconst InteractiveHoverButton = React.forwardRef<\r\n  HTMLButtonElement,\r\n  InteractiveHoverButtonProps\r\n>(({ text = \"Button\", className, ...props }, ref) => {\r\n  return (\r\n    <button\r\n      ref={ref}\r\n      className={cn(\r\n        \"group relative w-32 cursor-pointer overflow-hidden rounded-full border bg-background p-2 text-center font-semibold\",\r\n        className\r\n      )}\r\n      {...props}\r\n    >\r\n      <span className=\"inline-block translate-x-1 transition-all duration-300 group-hover:translate-x-12 group-hover:opacity-0\">\r\n        {text}\r\n      </span>\r\n      <div className=\"absolute top-0 z-10 flex h-full w-full translate-x-12 items-center justify-center gap-2 text-primary-foreground opacity-0 transition-all duration-300 group-hover:-translate-x-1 group-hover:opacity-100\">\r\n        <span>{text}</span>\r\n        <ArrowRight />\r\n      </div>\r\n      <div className=\"absolute left-[20%] top-[40%] h-2 w-2 scale-[1] rounded-lg bg-primary transition-all duration-300 group-hover:left-[0%] group-hover:top-[0%] group-hover:h-full group-hover:w-full group-hover:scale-[1.8] group-hover:bg-primary\"></div>\r\n    </button>\r\n  );\r\n});\r\n\r\nInteractiveHoverButton.displayName = \"InteractiveHoverButton\";\r\n\r\nexport { InteractiveHoverButton };\r\n",
+      "path": "/src/components/modular-ui/buttons/interactive-hover-button.tsx",
+      "target": "/components/interactive-hover-button.tsx"
+    },
+    {
+      "type": "registry:component",
+      "content": "export { default as ButtonWithArrow } from \"./button-with-arrow\";\r\nexport { ShimmerButton } from \"./shimmer-button\";\r\nexport { InteractiveHoverButton } from \"./interactive-hover-button\";\r\nexport { default as GradientButton } from \"./gradient-button\";\r\n",
+      "path": "/src/components/modular-ui/buttons/index.ts",
+      "target": "/components/index.ts"
+    }
+  ]
+}
