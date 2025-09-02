@@ -27,19 +27,14 @@ export default function Preview({
     content: "",
     success: false,
   });
-  const [showLoginDialog, setShowLoginDialog] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isTerminalCopied, setIsTerminalCopied] = useState(false);
 
   const handleCopyClick = async () => {
-    const [folder, filename] = link.split("/");
-
     startTransition(async () => {
       const formData = new FormData();
-      formData.append("folder", folder);
-      formData.append("fileName", filename);
-
+      formData.append("fileName", link);
       formAction(formData);
     });
   };
@@ -61,16 +56,7 @@ export default function Preview({
     }, 1000);
   };
 
-  const openInV0 = () => {
-    const [folder, filename] = link.split("/");
-
-    return filename ? filename : folder;
-  };
-
   useEffect(() => {
-    if (state.error) {
-      setShowLoginDialog(true);
-    }
     if (state.success && state.content) {
       setIsCopied(true);
       navigator.clipboard.writeText(state.content);
@@ -86,11 +72,7 @@ export default function Preview({
 
   return (
     <>
-      <div
-        className={cn("relative mt-4", "rounded-xl p-3")}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
+      <div className={cn("relative mt-4", "rounded-xl p-3")}>
         <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <Button

@@ -1,24 +1,19 @@
 "use server";
 
-import path from "path";
-import { promises as fs } from "fs";
-import { cache } from "react";
+export const getComponent = async (fileName: string) => {
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
 
-// Create a cached version of the file reading operation
-const readFileCache = cache(async (filePath: string) => {
-  return await fs.readFile(filePath, "utf-8");
-});
+  const file = `${fileName}.json`;
 
-// Improve caching for the entire component getter
-export const getComponent = async (fileName: string | null, folder: string) => {
-  const baseDir = path.join(process.cwd(), "src/components/modular-ui");
-  if (!fileName || fileName === "undefined") {
-    const fullPath = path.join(baseDir, `${folder}.tsx`);
-    // console.log("fullPath", fullPath);
-    return await readFileCache(fullPath);
-  }
-  const fullPath = path.join(baseDir, folder, `${fileName}.tsx`);
-  return await readFileCache(fullPath);
+  const res = await fetch(`${baseUrl}/r/${file}`, { cache: "force-cache" });
+  if (!res.ok) throw new Error("Component not found");
+
+  const data = await res.json();
+  return data.files?.[0]?.content ?? "";
 };
 
 export type CopyComponentState = {
@@ -32,38 +27,21 @@ export const copyComponent = async (
   formData: FormData
 ) => {
   try {
-    const folder = formData.get("folder");
-    const fileName = formData.get("fileName");
+    const fileName = formData.get("fileName") as string;
 
-    if (!folder && !fileName) {
-      return {
-        error: "Folder or file name not found",
-        content: "",
-        success: false,
-      };
+    if (!fileName) {
+      return { error: "File name not found", content: "", success: false };
     }
 
-    const content = await getComponent(fileName as string, folder as string);
+    const content = await getComponent(fileName);
 
     if (!content) {
-      return {
-        error: "Component not found",
-        content: "",
-        success: false,
-      };
+      return { error: "Component not found", content: "", success: false };
     }
 
-    return {
-      error: "",
-      content: content,
-      success: true,
-    };
+    return { error: "", content, success: true };
   } catch (error) {
     console.error(error);
-    return {
-      error: "Failed to copy component",
-      content: "",
-      success: false,
-    };
+    return { error: "Failed to copy component", content: "", success: false };
   }
 };
